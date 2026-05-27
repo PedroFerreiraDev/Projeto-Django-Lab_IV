@@ -1,0 +1,33 @@
+{% extends 'loja/base.html' %}
+
+{% block content %}
+<h2>🛍️ Produtos</h2>
+
+<a href="/criar/" class="button">+ Novo Produto</a>
+
+<div class="produtos-container">
+{% for produto in produtos %}
+    <div class="card">
+        
+        {% if produto.imagem %}
+            <img src="{{ produto.imagem.url }}">
+        {% else %}
+            <div class="sem-imagem">Sem imagem</div>
+        {% endif %}
+
+        <h3>{{ produto.nome }}</h3>
+        <p class="preco">R$ {{ produto.preco }}</p>
+
+        <div class="acoes">
+            <a href="/produto/{{ produto.id }}">Ver</a>
+            <a href="/editar/{{ produto.id }}">Editar</a>
+            <a href="/deletar/{{ produto.id }}">Excluir</a>
+        </div>
+
+    </div>
+{% empty %}
+    <p>Nenhum produto cadastrado.</p>
+{% endfor %}
+</div>
+
+{% endblock %}

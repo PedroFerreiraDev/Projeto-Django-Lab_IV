@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>TechShop</title>
+    <link rel="stylesheet" href="{% static 'loja/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>🛒 TechShop</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/produtos/">Produtos</a>
+        <a href="/contato/">Contato</a>
+
+        {% if user.is_authenticated %}
+
+                <span style="margin-left: 10px;font-weight: bold;color: #38bdf8;">Olá, {{ user.username }}</span>
+
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+
+                {% csrf_token %}
+
+                <button type="submit" style="background-color: #38bdf8;color: black;border: none;padding: 6px 10px;border-radius: 5px;font-size: 12px;cursor: pointer;transition: 0.3s;">Sair</button>
+
+            </form>
+
+        {% else %}
+
+    <a href="{% url 'login' %}">Login</a>
+
+{% endif %}
+    </nav>
+</header>
+
+<main>
+    {% if messages %}
+        <div class="messages-container">
+            {% for message in messages %}
+                <div class="popup-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+</main>
+
+</body>
+</html>

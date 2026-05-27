@@ -1,0 +1,33 @@
+{% extends 'loja/base.html' %}
+
+{% block content %}
+<div class="form-container">
+    <h2>📦 Cadastro de Produto</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label>Nome</label>
+            {{ form.nome }}
+        </div>
+
+        <div class="form-group">
+            <label>Descrição</label>
+            {{ form.descricao }}
+        </div>
+
+        <div class="form-group">
+            <label>Preço</label>
+            {{ form.preco }}
+        </div>
+
+        <div class="form-group">
+            <label>Imagem</label>
+            {{ form.imagem }}
+        </div>
+
+        <button type="submit" class="button">Salvar Produto</button>
+    </form>
+</div>
+{% endblock %}

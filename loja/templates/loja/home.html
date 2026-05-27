@@ -1,0 +1,10 @@
+{% extends 'loja/base.html' %}
+{% load static %}
+
+{% block content %}
+<h2>Bem-vindo à TechShop</h2>
+<img src="{% static 'loja/bannerloja.png' %}" width="800">
+<p>Os melhores eletrônicos com os melhores preços.</p>
+
+<a href="/produtos/" class="button">Ver Produtos</a>
+{% endblock %}
